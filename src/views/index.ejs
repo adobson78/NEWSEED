@@ -1,0 +1,30 @@
+<%- include("partials/head", { brand }) %>
+<%- include("partials/top", { brand }) %>
+
+<section class="hero">
+  <h1>Consultancy courses built for real-world execution</h1>
+  <p class="muted">Training delivered by <strong><%= brand.tradingName %></strong> (operated by <%= brand.legalEntityName %>).</p>
+  <div class="cta-row">
+    <a class="btn btn-primary" href="/courses">Browse courses</a>
+    <a class="btn btn-outline" href="/contact">Talk to us</a>
+  </div>
+</section>
+
+<section class="grid">
+  <% courses.forEach(course => { %>
+    <div class="card">
+      <h3><%= course.title %></h3>
+      <p class="muted"><%= course.summary %></p>
+      <div class="row">
+        <span class="pill"><%= course.duration %></span>
+        <span class="pill"><%= course.audience %></span>
+      </div>
+      <div class="row space">
+        <strong>$<%= (course.priceCents/100).toFixed(2) %> <%= course.currency %></strong>
+        <a class="link" href="/courses/<%= course.id %>">View →</a>
+      </div>
+    </div>
+  <% }) %>
+</section>
+
+<%- include("partials/foot") %>

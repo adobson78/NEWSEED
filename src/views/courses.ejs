@@ -1,0 +1,20 @@
+<%- include("partials/head", { brand }) %>
+<%- include("partials/top", { brand }) %>
+
+<h1>Courses</h1>
+<p class="muted">Choose a course to see details and purchase.</p>
+
+<section class="grid">
+  <% courses.forEach(course => { %>
+    <div class="card">
+      <h3><%= course.title %></h3>
+      <p class="muted"><%= course.summary %></p>
+      <div class="row space">
+        <strong>$<%= (course.priceCents/100).toFixed(2) %> <%= course.currency %></strong>
+        <a class="btn btn-outline" href="/courses/<%= course.id %>">Details</a>
+      </div>
+    </div>
+  <% }) %>
+</section>
+
+<%- include("partials/foot") %>

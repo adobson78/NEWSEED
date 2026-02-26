@@ -1,0 +1,26 @@
+<%- include("partials/head", { brand }) %>
+<%- include("partials/top", { brand }) %>
+
+<a class="link" href="/courses">← Back to courses</a>
+
+<h1><%= course.title %></h1>
+<p class="muted"><%= course.summary %></p>
+
+<div class="row">
+  <span class="pill">Duration: <%= course.duration %></span>
+  <span class="pill">Audience: <%= course.audience %></span>
+</div>
+
+<h3>Includes</h3>
+<ul>
+  <% course.includes.forEach(item => { %>
+    <li><%= item %></li>
+  <% }) %>
+</ul>
+
+<div class="row space">
+  <strong class="price">$<%= (course.priceCents/100).toFixed(2) %> <%= course.currency %></strong>
+  <a class="btn" href="/checkout/<%= course.id %>">Buy now</a>
+</div>
+
+<%- include("partials/foot") %>

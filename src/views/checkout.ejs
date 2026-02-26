@@ -1,0 +1,59 @@
+<%- include("partials/head", { brand }) %>
+<%- include("partials/top", { brand }) %>
+
+<h1>Checkout</h1>
+<p class="muted">
+  You’re purchasing: <strong><%= course.title %></strong> from <strong><%= brand.tradingName %></strong>
+  (operated by <%= brand.legalEntityName %>).
+</p>
+
+<input type="hidden" id="course-id" value="<%= course.id %>">
+<input type="hidden" id="course-title" value="<%= course.title %>">
+<input type="hidden" id="course-price" value="<%= (course.priceCents/100).toFixed(2) %>">
+
+<div class="card">
+  <div class="row space">
+    <span>Total</span>
+    <strong>$<%= (course.priceCents/100).toFixed(2) %> <%= course.currency %></strong>
+  </div>
+
+  <p class="small muted">
+    By purchasing, you agree to our <a href="/terms">Terms & Conditions</a> and <a href="/returns">Returns Policy</a>.
+  </p>
+
+  <hr />
+
+  <h3>Pay with PayPal</h3>
+  <div id="paypal-button-container"></div>
+
+  <hr />
+
+  <h3>Pay with card</h3>
+  <form id="card-form">
+    <label>Card Number</label>
+    <div id="card-number" class="hosted-field"></div>
+
+    <label>Expiry</label>
+    <div id="expiration-date" class="hosted-field"></div>
+
+    <label>Name on card</label>
+    <input id="card-holder-name" type="text" placeholder="Full name" />
+
+    <button class="btn" type="submit">Pay by card</button>
+  </form>
+
+  <pre id="result-message" class="muted small" style="white-space: pre-wrap; margin-top: 12px;"></pre>
+</div>
+
+<script>
+  // Injected by server (like itsn2)  [oai_citation:14‡GitHub](https://raw.githubusercontent.com/adobson78/itsn2/main/server/server.js)
+  window.__PAYPAL_CLIENT_TOKEN__ = "<%= paypal.clientToken %>";
+</script>
+
+<script
+  src="https://www.paypal.com/sdk/js?client-id=<%= paypal.clientId %>&components=buttons,hosted-fields&currency=AUD"
+  data-client-token="<%= paypal.clientToken %>">
+</script>
+
+<script src="/public/js/paypal-course-checkout.js"></script>
+<%- include("partials/foot") %>
